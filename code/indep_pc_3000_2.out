@@ -1,0 +1,19 @@
+dual of prod D1xD1xD1: n 6 d 3 simplices 15 samples 3000 | exact pebble set 4 (ILP status 0) | pulling triangulation 4 | expected 4 | OK
+dual of prod D1xD2: n 5 d 3 simplices 5 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+dual of prod D2xD2: n 6 d 4 simplices 6 samples 3000 | exact pebble set 3 (ILP status 0) | pulling triangulation 3 | expected 3 | OK
+dual of prod D1xD1xD2: n 7 d 4 simplices 21 samples 3000 | exact pebble set 4 (ILP status 0) | pulling triangulation 4 | expected 4 | OK
+dual of prod D1xD3: n 6 d 4 simplices 6 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+dual of prod D1xD1xD1xD1: n 8 d 4 simplices 56 samples 3000 | exact pebble set 8 (ILP status 0) | pulling triangulation 8 | expected 8 | OK
+dual of prod D2xD3: n 7 d 5 simplices 7 samples 3000 | exact pebble set 3 (ILP status 0) | pulling triangulation 3 | expected 3 | OK
+dual of prod D1xD2xD2: n 8 d 5 simplices 28 samples 3000 | exact pebble set 6 (ILP status 0) | pulling triangulation 6 | expected 6 | OK
+dual of prod D2xD2xD2: n 9 d 6 simplices 36 samples 3000 | exact pebble set 9 (ILP status 0) | pulling triangulation 9 | expected 9 | OK
+dual of prod D1xD1xD1xD1xD1: n 10 d 5 simplices 210 samples 3000 | exact pebble set 16 (ILP status 0) | pulling triangulation 16 | expected 16 | OK
+d=3 with d+2 vertices, signs (3,2): n 5 d 3 simplices 5 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+d=3 with d+2 vertices, signs (3,2): n 5 d 3 simplices 5 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+d=3 with d+2 vertices, signs (2,3): n 5 d 3 simplices 5 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+d=3 with d+2 vertices, signs (3,2): n 5 d 3 simplices 5 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+d=4 with d+2 vertices, signs (2,4): n 6 d 4 simplices 6 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+d=4 with d+2 vertices, signs (4,2): n 6 d 4 simplices 6 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+d=4 with d+2 vertices, signs (4,2): n 6 d 4 simplices 6 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK
+d=4 with d+2 vertices, signs (3,3): n 6 d 4 simplices 6 samples 3000 | exact pebble set 3 (ILP status 0) | pulling triangulation 3 | expected 3 | OK
+pyramid over quadrilateral, signs (2,2): n 5 d 3 simplices 4 samples 3000 | exact pebble set 2 (ILP status 0) | pulling triangulation 2 | expected 2 | OK

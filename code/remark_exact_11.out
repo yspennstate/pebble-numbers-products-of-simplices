@@ -1,0 +1,2 @@
+type (2^3) seed 11: partitions 9, with an exact uncovered point 3, so at most 6 minimum covers; vertices [[1113, 223, 126], [-888, 170, 251], [-156, 839, 174], [137, -706, 278], [-160, -254, 1107], [-40, -205, -1258]]
+type (2^4) seed 11: partitions 272, with an exact uncovered point 235, so at most 37 minimum covers; vertices [[1113, 223, 126, 112], [-830, 251, -156, -161], [174, 1137, 294, 278], [-160, -1254, 107, -40], [-205, -258, 1201, 299], [-308, 259, -945, 113], [319, 280, 315, 811], [288, -335, 191, -1286]]

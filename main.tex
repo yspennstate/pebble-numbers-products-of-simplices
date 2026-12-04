@@ -1,0 +1,472 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vertset}{\operatorname{vert}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\relint}{\operatorname{relint}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Pebble numbers of duals of products of simplices]{Pebble numbers and simplicial covers of polytopes dual to
+products of simplices}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{52B05, 52B11, 05B40}
+\keywords{pebble set, simplicial cover, covering number, Sperner lemma, free sum, cross-polytope}
+
+\begin{abstract}
+De Loera, Peterson and Su defined the pebble number $p(P)$ and the covering number $c(P)$ of a convex polytope $P$ and
+asked what these numbers are for specific polytopes. We show that $p(P)=c(P)=m_1\cdots m_r/\max_i m_i$ for every
+polytope whose face lattice is dual to that of a product of simplices of dimensions $m_1-1,\dots,m_r-1$, in every
+realization, and we describe all covers of this size. For a $d$-dimensional cross-polytope the value is $2^{d-1}$. Every
+$d$-polytope with $d+2$ vertices has $p=c=\min(m_+,m_-)$, where $m_+$ and $m_-$ count the positive and negative
+coefficients of its affine dependence. Both numbers are multiplicative under free joins when they agree on the factors.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $P\subseteq\mathbb R^d$ be a $d$-polytope with vertex set $V$, $|V|=n$. A \emph{simplex of $P$} is a $d$-simplex whose
+vertices are vertices of $P$. De Loera, Peterson and Su~\cite{DLPS} proved that every Sperner labelling of a
+triangulation of $P$ has at least $n-d$ fully labelled cells. Their first proof uses \emph{pebble sets}: finite sets of
+points of $P$, none of them on the boundary of a simplex of $P$, such that every simplex of $P$ contains at most one of
+them. A Sperner labelled triangulation has at least as many fully labelled cells as any pebble set has
+points~\cite[Section~2]{DLPS}, and every polytope has a pebble set of size $n-d$. A \emph{cover} of $P$ is a collection
+of simplices of $P$ whose union is $P$. Write
+\[
+p(P)=\max\{|S|:S\text{ a pebble set of }P\},\qquad c(P)=\min\{|\mathcal C|:\mathcal C\text{ a cover of }P\}.
+\]
+These are the \emph{pebble number} and the \emph{covering number}. In the closing section of~\cite{DLPS} the authors
+note that $n-d\le p(P)\le c(P)$, that the bound $n-d$ is attained by stacked polytopes, and ask what can be said about
+$p(P)$ for a specific polytope and how to determine $c(P)$~\cite[Section~5]{DLPS}. Bliss and Su showed that $c(P)$ is a
+lower bound for the number of simplices in any triangulation of $P$, including triangulations with extra
+vertices~\cite[Theorem~1]{BS}, and used covers to bound triangulations of cubes. Frick, Houston-Edwards and Meunier
+proved that a Sperner labelled triangulation of a simplicial polytope with $f_{d-1}$ facets has at least
+$(f_{d-1}-2)/(d-1)$ fully labelled cells~\cite[Theorem~4.7]{FHM}, which improves on $n-d$ except for stacked
+polytopes.
+
+Iga and Maddox studied the structure of all pebble sets of a convex polygon~\cite{IM}. We determine $p(P)$ and $c(P)$
+exactly for one family of simplicial polytopes and describe all minimum covers.
+
+\subsection*{The family}
+Let $m_1,\dots,m_r\ge2$ and $d=\sum_i(m_i-1)$. Say that a $d$-polytope $P$ is \emph{of type $(m_1,\dots,m_r)$} if its
+face lattice is dual to that of $\Delta_{m_1-1}\times\dots\times\Delta_{m_r-1}$, where $\Delta_k$ denotes a
+$k$-dimensional simplex. Dualizing the facets and vertices of the
+product, this means: the vertex set is partitioned into \emph{groups} $V_1,\dots,V_r$ with $|V_i|=m_i$, and the facets
+of $P$ are exactly the simplices
+\[
+F_g=\conv\bigl(V\setminus\{g_1,\dots,g_r\}\bigr),\qquad g=(g_1,\dots,g_r)\in G=V_1\times\dots\times V_r .
+\]
+We call $G$ the \emph{facet grid}. So $n=d+r$, and $P$ has $A=m_1\cdots m_r$ facets. Put $M=\max_im_i$. A \emph{line}
+of $G$ in direction $i$ is a set $\{g\in G: g_j=h_j\text{ for }j\neq i\}$; it has $m_i$ points, and it is \emph{maximal}
+if $m_i=M$. The type $(2,\dots,2)$ polytopes are the combinatorial cross-polytopes, type $(2,3)$ is the triangular
+bipyramid, and type $(m)$ is a simplex.
+
+For example, an octahedron is of type $(2,2,2)$: its groups are the three pairs of opposite vertices, a facet takes one
+vertex from each pair, and $G=\{0,1\}^3$ is the vertex set of a cube. A tetrahedron on four vertices of the octahedron
+contains two facets exactly when it contains a whole opposite pair and one vertex of each other pair, and then the two
+facets are the endpoints of an edge of this cube. So a tetrahedron contains at most two of the eight facets, and four
+tetrahedra are needed; coning from one vertex gives four.
+
+\begin{theorem}\label{thm:main}
+If $P$ is of type $(m_1,\dots,m_r)$, then
+\[
+p(P)=c(P)=\frac{m_1\cdots m_r}{\max_i m_i}.
+\]
+Every cover of size $A/M$ consists of the simplices $\sigma_\ell=\conv\bigl(\bigcup_{g\in\ell}F_g\bigr)$ for the lines
+$\ell$ of a partition of $G$ into maximal lines. If exactly one $m_i$ equals $M$, the cover of size $A/M$ is unique: it is
+the triangulation obtained by coning from any vertex of $V_i$.
+\end{theorem}
+
+In words: a simplex of $P$ can contain the facets along only one line of the grid, a point placed just inside a
+facet forces every cover to contain that whole facet in one of its simplices, and $A/M$ facets that pairwise lie on no
+common line give $A/M$ such points, no two of which share a simplex. Coning from a vertex of a largest group gives a cover
+of the same size. The value does not depend on the realization. For a combinatorial $d$-cross-polytope
+Theorem~\ref{thm:main} gives $p=c=2^{d-1}$, while $n-d=d$ and the bound of~\cite{FHM} is $(2^d-2)/(d-1)$.
+
+When the largest size is repeated, which partitions into maximal lines are covers can depend on the realization. For geometric
+free sums, for example the regular cross-polytope, all of them are.
+
+\begin{theorem}\label{thm:freesum}
+Let $\mathbb R^d=L_1\oplus\dots\oplus L_r$ with $\dim L_i=m_i-1$, let $\Delta_i\subseteq L_i$ be a simplex with $m_i$
+vertices and with $0$ in its relative interior, and let $P=\conv(\Delta_1\cup\dots\cup\Delta_r)$ (a geometric free sum).
+Then $P$ is of type $(m_1,\dots,m_r)$, and the minimum covers of $P$ are in bijection with the partitions of $G$ into
+maximal lines. In particular:
+\begin{enumerate}
+\item the minimum covers of the regular $d$-cross-polytope correspond to the perfect matchings of the $d$-cube; there
+are $9$ for the regular octahedron;
+\item for $r=3$ with sizes $M,M,M$ there are $3(2^M-1)$ minimum covers, and with sizes $M,M,b$, $b<M$, there are $2^b$.
+\end{enumerate}
+\end{theorem}
+
+For the regular octahedron $\conv(\pm e_1,\pm e_2,\pm e_3)$ only $3$ of the $9$ minimum covers are triangulations. A
+partition into lines of a single direction gives the triangulation by coning from an end of the corresponding diagonal.
+Each of the six mixed partitions is a dissection into four tetrahedra with disjoint interiors (each has volume $1/3$,
+the octahedron $4/3$) that is not a triangulation, because two of its tetrahedra meet in a triangle that is a face of
+neither; for instance
+$\conv(e_1,-e_1,e_2,e_3)$ and $\conv(e_2,-e_2,e_1,-e_3)$ meet in the triangle with vertices $e_1$, $e_2$ and $0$.
+
+Two constructions transfer the numbers. A \emph{free join} of polytopes $A\subseteq E$ and $B\subseteq F$, where $E,F$ are
+affine subspaces of $\mathbb R^d$ that are disjoint and whose direction spaces meet only in $0$, is $A*B=\conv(A\cup B)$.
+
+\begin{proposition}\label{prop:join}
+For a free join, $p(A*B)\ge p(A)\,p(B)$ and $c(A*B)\le c(A)\,c(B)$. In particular if $p=c$ holds for $A$ and for $B$,
+then $p(A*B)=c(A*B)=p(A)\,p(B)$. For a pyramid ($B$ a point) the numbers of the base are kept when they agree on the base.
+\end{proposition}
+
+\begin{theorem}\label{thm:dplus2}
+Let $P$ be a $d$-polytope with $d+2$ vertices, let $\sum_{v\in V}\lambda_vv=0$, $\sum_v\lambda_v=0$, be its affine
+dependence (unique up to scale), and let $m_\pm$ be the numbers of $v$ with $\pm\lambda_v>0$. Then
+$p(P)=c(P)=\min(m_+,m_-)$. There is one minimum cover if $m_+\neq m_-$ and two if $m_+=m_-$, and each is a
+triangulation.
+\end{theorem}
+
+Combined with~\cite[Section~2]{DLPS} and~\cite[Theorem~1]{BS} this gives two sharp statements.
+
+\begin{corollary}\label{cor:sperner}
+Let $P$ be of type $(m_1,\dots,m_r)$, or a $d$-polytope with $d+2$ vertices, and let $N=c(P)$ be the number in
+Theorem~\ref{thm:main} or~\ref{thm:dplus2}. Every Sperner labelling of a triangulation of $P$ has at least $N$ fully
+labelled cells, and some Sperner labelled triangulation has exactly $N$. Every triangulation of $P$, with or without
+extra vertices, has at least $N$ simplices, and some triangulation without extra vertices has exactly $N$.
+\end{corollary}
+
+\begin{proof}
+The first lower bound is $p(P)$ by~\cite[Section~2]{DLPS}, the second is $c(P)$ by~\cite[Theorem~1]{BS}. The coning
+triangulations of Theorems~\ref{thm:main} and~\ref{thm:dplus2} have $N$ simplices; labelling each vertex of such a
+triangulation by itself is a Sperner labelling in which all $N$ cells are fully labelled and no other cell exists.
+\end{proof}
+
+Section~\ref{sec:main} proves Theorem~\ref{thm:main}, Section~\ref{sec:freesum} Theorem~\ref{thm:freesum},
+Section~\ref{sec:join} Proposition~\ref{prop:join} and Theorem~\ref{thm:dplus2}, and Section~\ref{sec:checks}
+describes computer checks. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+Throughout, $P$ is a $d$-polytope with vertex set $V$. We use two facts about simplices of $P$ repeatedly.
+
+\begin{lemma}\label{lem:extreme}
+If a simplex $\sigma$ of $P$ contains a vertex $v$ of $P$, then $v$ is a vertex of $\sigma$. Consequently, if
+$\sigma\supseteq F$ for a face $F$ of $P$, then $\vertset(F)\subseteq\vertset(\sigma)$.
+\end{lemma}
+
+\begin{proof}
+A vertex of $P$ is an extreme point of $P$, hence of $\sigma\subseteq P$, and the extreme points of a simplex are its
+vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:near}
+Let $F$ be a facet of $P$ that is a simplex. There is a point $x_F$ in the interior of $P$, on the boundary of no simplex
+of $P$, such that every simplex of $P$ containing $x_F$ contains $F$.
+\end{lemma}
+
+\begin{proof}
+Let $y$ be the barycenter of $F$ and let $\sigma$ be a simplex of $P$ containing $y$. Let $H$ be a supporting hyperplane
+with $P\cap H=F$. Then $\sigma\cap H$ is a face of $\sigma$, namely the convex hull of the vertices of $\sigma$ lying
+in $H$, and these are vertices of $P$ in $H$, that is, vertices of $F$. So $y$ is a convex combination of a subset $W$
+of the vertices of $F$. The barycentric coordinates of $y$ in the simplex $F$ are all positive and unique, so
+$W=\vertset(F)$ and $F\subseteq\sigma$.
+
+The simplices of $P$ not containing $y$ are finitely many closed sets, so some ball $U$ around $y$ meets none of them.
+The boundaries of all simplices of $P$ are a finite union of pieces of hyperplanes, a closed set with empty interior,
+so $U\cap\operatorname{int}P$, which is a nonempty open set, contains a point $x_F$ off all of them. A simplex
+containing $x_F$ meets $U$, so it contains $y$, so it contains $F$.
+\end{proof}
+
+From now on $P$ is of type $(m_1,\dots,m_r)$. For $g\in G$ write $x_g=x_{F_g}$.
+
+\begin{lemma}\label{lem:lines}
+Let $\sigma$ be a simplex of $P$. The set $\{g\in G:F_g\subseteq\sigma\}$ is empty, a single point, or a whole line (of at least two points, since
+every $m_i\ge2$)
+$\ell$ of $G$; in the last case $\sigma=\sigma_\ell$, where for a line $\ell$ in direction $i$ through $h$,
+\[
+\sigma_\ell=\conv\bigl(V\setminus\{h_j:j\neq i\}\bigr),
+\]
+and $\sigma_\ell$ contains $F_g$ exactly for $g\in\ell$. In particular a simplex of $P$ contains at most $M$ facets of $P$.
+\end{lemma}
+
+\begin{proof}
+Let $g,h\in G$ differ in $k$ coordinates. The vertex sets of $F_g$ and $F_h$ have $n-r=d$ elements each and their union
+has $d+k$ elements. If $F_g,F_h\subseteq\sigma$ then by Lemma~\ref{lem:extreme} both vertex sets lie in the $d+1$
+vertices of $\sigma$, so $k\le1$. Three points of $G$ that pairwise differ in at most one coordinate lie on one line
+(if $g,h$ differ in coordinate $i$ and $g,h'$ in coordinate $j\ne i$, then $h,h'$ differ in two coordinates). If
+$\sigma$ contains $F_g$ and $F_h$ with $g\neq h$ on the line $\ell$ in direction $i$, then
+$\vertset(\sigma)\supseteq V\setminus\{h_j:j\ne i\}$, which has $d+1$ elements, so $\sigma=\sigma_\ell$. Conversely
+$\sigma_\ell$ contains every vertex of $F_g$ for $g\in\ell$, and a facet $F_g\subseteq\sigma_\ell$ must omit $h_j$
+for $j\neq i$, so $g\in\ell$.
+\end{proof}
+
+\begin{lemma}\label{lem:cone}
+Let $u$ be a vertex of a polytope $P$ whose facets not containing $u$ are simplices. Then the simplices
+$\conv(\{u\}\cup F)$, for the facets $F$ of $P$ with $u\notin F$, cover $P$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in P$, $x\neq u$, and let $t\ge1$ be maximal with $z=u+t(x-u)\in P$. Then $z$ lies in the relative interior of
+a proper face $K$ of $P$. If $u\in K$, then $z+\varepsilon(z-u)\in K$ for small $\varepsilon>0$, against the
+maximality of $t$. So $u\notin K$. Since $K$ is the intersection of the facets containing it, one of them, $F$, does not
+contain $u$, and $x\in[u,z]\subseteq\conv(\{u\}\cup F)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Pebble set.} Fix $i_0$ with $m_{i_0}=M$ and number each group, $V_i=\{v_{i,0},\dots,v_{i,m_i-1}\}$; write $g\in
+G$ as an integer vector with $0\le g_i<m_i$. Let
+\[
+T=\Bigl\{g\in G:\ g_{i_0}\equiv-\sum_{j\ne i_0}g_j\pmod M\Bigr\}.
+\]
+For each choice of the coordinates $g_j$, $j\ne i_0$, exactly one value of $g_{i_0}$ in $\{0,\dots,M-1\}$ qualifies,
+so $|T|=A/M$. Two distinct points of $T$ differ in at least two coordinates: they cannot differ only in coordinate
+$i_0$, and if they differ in exactly one coordinate $j\ne i_0$ then $0<|g_j-g'_j|<m_j\le M$, so the two sums differ
+modulo $M$ and the coordinates $i_0$ differ as well. Let $S=\{x_g:g\in T\}$. Each point of $S$ is in the interior of
+$P$ and on no simplex boundary. If a simplex of $P$ contains $x_g$ and $x_h$, it contains $F_g$ and $F_h$ by
+Lemma~\ref{lem:near}, so $g$ and $h$ lie on a common line by Lemma~\ref{lem:lines}, so $g=h$. Since $P$ is covered by
+simplices of $P$ (Lemma~\ref{lem:cone}), the points $x_g$ are distinct for distinct $g$. So $S$ is a pebble set and
+$p(P)\ge A/M$.
+
+\emph{Cover.} Let $u\in V_{i_0}$. The facets not containing $u$ are the $F_g$ with $g_{i_0}=u$; there are $A/M$ of
+them, and $\conv(\{u\}\cup F_g)=\conv(V\setminus\{g_j:j\neq i_0\})=\sigma_\ell$ for the line $\ell$ in direction
+$i_0$ through $g$. By Lemma~\ref{lem:cone} these simplices cover $P$, so $c(P)\le A/M$. Since each simplex of a cover
+contains at most one point of a pebble set, $p(P)\le c(P)$~\cite[Section~5]{DLPS}, and the two numbers equal $A/M$.
+
+\emph{Minimum covers.} Let $\mathcal C$ be a cover with $|\mathcal C|=A/M$. For every $g$ some member of $\mathcal C$
+contains $x_g$ and so contains $F_g$ (Lemma~\ref{lem:near}). By Lemma~\ref{lem:lines} each member contains at most $M$
+facets, so counting pairs (member, facet contained in it) gives $A\le\sum_{\sigma\in\mathcal C}|\{g:F_g\subseteq
+\sigma\}|\le M|\mathcal C|=A$. Hence every member contains exactly $M$ facets, so it is $\sigma_\ell$ for a maximal
+line $\ell$, and every facet lies in exactly one member; the lines therefore partition $G$. If $m_{i_0}$ is the only size
+equal to $M$, all maximal lines have direction $i_0$, the only such partition is the set of all lines in direction
+$i_0$, and the corresponding simplices form the coning triangulation from any $u\in V_{i_0}$ found above.
+\end{proof}
+
+\begin{remark}\label{rem:nonunique}
+When the largest size is repeated, a partition into maximal lines need not give a cover in every realization. For the
+octahedron with the integer vertices listed in the file \texttt{remark\_exact\_11.out} of the repository, three of the
+nine partitions leave a point of $P$ uncovered (checked in exact rational arithmetic), so this octahedron has at most
+$6$ minimum covers, against $9$ for the regular octahedron (Theorem~\ref{thm:freesum}). For the $4$-dimensional
+cross-polytope listed there, $235$ of the $272$ perfect matchings of the $4$-cube leave a point uncovered, so it has at
+most $37$ minimum covers.
+\end{remark}
+
+\section{Geometric free sums}\label{sec:freesum}
+
+In a geometric free sum the origin sees every facet, and the cones from the origin over the facets cut $P$ into $A$
+pieces. A simplex $\sigma_\ell$ contains a whole factor $\Delta_i$, hence the origin, so it contains the pieces over the
+facets of its line. This is why every partition into maximal lines covers. We first check that the free sum has the
+stated facets, then count the partitions. Triangulations of free sums of point configurations are classified by Assarf,
+Joswig and Pfeifle~\cite{AJP}; most of the minimum covers counted here are not triangulations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:freesum}]
+Write $\pi_i$ for the projection onto $L_i$ along the other summands. For each $i$ and each vertex $w$ of $\Delta_i$,
+the facet of $\Delta_i$ opposite $w$ has $m_i-1$ affinely independent vertices whose affine hull misses $0$ (because $0$
+is in the relative interior of $\Delta_i$), so they are linearly independent and there is a unique linear functional
+$\varphi_{i,w}$ on $L_i$ equal to $1$ on them. Writing $0=\sum_v\mu_vv$ with all $\mu_v>0$ and $\sum_v\mu_v=1$ over the vertices of
+$\Delta_i$ and applying $\varphi_{i,w}$ gives $\varphi_{i,w}(w)=-(1-\mu_w)/\mu_w<1$.
+
+For $g\in G$ let $\varphi_g=\sum_i\varphi_{i,g_i}\circ\pi_i$. Then $\varphi_g=1$ on $V\setminus\{g_1,\dots,g_r\}$
+and $\varphi_g<1$ at each $g_i$, so $F_g$ is a face of $P$; its $d$ vertices are linearly independent (they are
+independent within each $L_i$, and the $L_i$ are independent), so $F_g$ is a $(d-1)$-simplex and a facet. The cones
+$\mathrm{cone}(F_g)$ cover $\mathbb R^d$: each $\pi_i(x)$ lies in the cone over some facet of $\Delta_i$, because
+these cones cover $L_i$, and choosing $g_i$ opposite that facet puts $x$ in $\mathrm{cone}(F_g)$. If
+$x\in P\cap\mathrm{cone}(F_g)$, write $x=\sum_{v\in F_g}\mu_vv$ with $\mu_v\ge0$; then
+$\sum\mu_v=\varphi_g(x)\le1$ since $\varphi_g\le1$ on $V$, so $x\in\conv(\{0\}\cup F_g)$. Hence
+\begin{equation}\label{eq:radial}
+P=\bigcup_{g\in G}\conv(\{0\}\cup F_g),
+\end{equation}
+and every boundary point of $P$ lies in some $F_g$: the origin is an interior point of $P$ (each $\Delta_i$
+contains a neighbourhood of $0$ in $L_i$), and a point of $\conv(\{0\}\cup F_g)$ outside $F_g$ lies on a half-open
+segment from $0$ to a point of $P$, so it is interior. The relative interior of a facet of $P$ is covered by the finitely
+many closed sets $F_g$, so one of them contains a relatively open piece of it; the two facets then have the same
+supporting hyperplane and are equal, so the facets of $P$ are exactly the $F_g$ and $P$
+is of type $(m_1,\dots,m_r)$.
+
+By Theorem~\ref{thm:main} every minimum cover comes from a partition into maximal lines. Conversely, for a line $\ell$
+in direction $i$, $\sigma_\ell$ contains all of $\Delta_i$, hence $0$, and every $F_g$ with $g\in\ell$, hence
+$\conv(\{0\}\cup F_g)$ for $g\in\ell$. A partition of $G$ into maximal lines therefore covers every piece of
+\eqref{eq:radial}, and is a cover of size $A/M$. Distinct partitions give distinct covers, since $\sigma_\ell$
+determines $\ell$ by Lemma~\ref{lem:lines}.
+
+(1) For the regular cross-polytope all $m_i=2$, $G=\{0,1\}^d$, and the lines are the edges of the $d$-cube, so
+partitions into lines are perfect matchings. The $3$-cube has $9$ of them.
+
+(2) Let $r=3$. If the sizes are $M,M,b$ with $b<M$, maximal lines lie in the first two directions and stay inside a
+layer $\{g_3=\text{const}\}\cong[M]\times[M]$, where they are rows and columns. A row and a column always meet, so a
+layer is partitioned either by all its rows or by all its columns, independently for the $b$ layers: $2^b$ partitions.
+If all three sizes are $M$, suppose a partition uses lines of the third direction over a set $S\subseteq[M]^2$ of
+positions. In every layer the complement $[M]^2\setminus S$ is partitioned by rows only or by columns only, so it is a
+union of full rows or a union of full columns. A nonempty proper subset of $[M]^2$ is never both: if it contains
+$(a,b)$ and is a union of full rows and of full columns, it contains row $a$, then every column, then everything. So
+either $S$ is everything, or $S$ is empty, or all layers use the same one of the other two directions. Hence no
+partition uses all three directions. The partitions using only the directions in a given pair are counted as in the
+previous case: $2^M$ for each of the three pairs. A partition using a single direction is counted in two pairs, and
+there are three of them, so the number is $3\cdot2^M-3=3(2^M-1)$.
+\end{proof}
+
+\section{Joins and polytopes with \texorpdfstring{$d+2$}{d+2} vertices}\label{sec:join}
+
+Pebble sets and covers of a polytope of dimension $k$ are taken in its own affine hull; a point is a $0$-polytope with
+$p=c=1$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:join}]
+Let $\dim A=a$, $\dim B=b$, so $\dim(A*B)=a+b+1$. Because $E$ and $F$ are disjoint and their direction spaces
+are independent, every point of $A*B$ not in $A\cup B$ has a unique representation $(1-t)x+ty$ with $x\in A$, $y\in B$,
+$0<t<1$. A simplex of $A*B$ has $a+b+2$ affinely independent vertices among the vertices of $A$ and $B$; at most $a+1$
+of them lie in $E$ and at most $b+1$ in $F$, so it is $\tau*\rho$ for a simplex $\tau$ of $A$ and a simplex $\rho$ of
+$B$. By uniqueness of the representation, $(1-t)x+ty$ lies in $\tau*\rho$ exactly when $x\in\tau$ and $y\in\rho$, and in
+its interior exactly when moreover $x$ and $y$ are in the relative interiors.
+
+If $S_A$ and $S_B$ are pebble sets, the points $\frac12(q+s)$, $q\in S_A$, $s\in S_B$, are interior to $A*B$ and on no
+simplex boundary, and a simplex $\tau*\rho$ containing $\frac12(q+s)$ and $\frac12(q'+s')$ has $q,q'\in\tau$ and
+$s,s'\in\rho$, so $q=q'$ and $s=s'$. This is a pebble set with $p(A)p(B)$ points. If $\mathcal C_A$ and $\mathcal C_B$
+are covers, every point $(1-t)x+ty$ lies in $\tau*\rho$ for members $\tau\ni x$ and $\rho\ni y$, so
+$\{\tau*\rho\}$ is a cover with $c(A)c(B)$ members. With $p\le c$ the equality case follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dplus2}]
+The $d+2$ vertices affinely span $\mathbb R^d$, so their affine dependences form a line; fix $\lambda$ spanning it and
+let $V_\pm=\{v:\pm\lambda_v>0\}$, $V_0=\{v:\lambda_v=0\}$. If $V_+=\{v\}$ then $v=\sum_{w\in V_-}(|\lambda_w|/\lambda_v)w$
+is a convex combination of other vertices, which is impossible; so $m_+\ge2$, and likewise $m_-\ge2$. The set
+$V_+\cup V_-$ carries the only affine dependence, so it spans an affine space of dimension $m_++m_--2$, and $V_+$ and
+$V_-$ are each affinely independent. The point
+\[
+z=\frac{\sum_{v\in V_+}\lambda_vv}{\sum_{v\in V_+}\lambda_v}=\frac{\sum_{w\in V_-}|\lambda_w|w}{\sum_{w\in V_-}|\lambda_w|}
+\]
+lies in the relative interiors of the simplices $\Delta_\pm=\conv V_\pm$. After translating $z$ to $0$, the linear
+spans $L_\pm$ of $\Delta_\pm$ have dimensions $m_\pm-1$ adding up to the dimension of their sum, so
+$Q=\conv(V_+\cup V_-)$ is a geometric free sum of $\Delta_+$ and $\Delta_-$, of type $(m_+,m_-)$. Adding the points of
+$V_0$ one at a time raises the dimension by one each time (the dimensions add up to $d$), so $P$ is an iterated pyramid
+over $Q$.
+
+By Theorem~\ref{thm:main}, $p(Q)=c(Q)=m_+m_-/\max(m_+,m_-)=\min(m_+,m_-)$, and Proposition~\ref{prop:join}, applied
+to each pyramid step, gives the same for $P$. A simplex of a pyramid must contain its apex (the other vertices lie in a
+hyperplane), so the minimum covers of a pyramid are the cones over the minimum covers of the base; by
+Theorem~\ref{thm:freesum} the minimum covers of $Q$ are the partitions of the $m_+\times m_-$ grid into maximal lines,
+one family of parallel lines if $m_+\ne m_-$ and two if $m_+=m_-$, and each is a coning triangulation; these are the
+two triangulations of a circuit.
+\end{proof}
+
+\section{Computations}\label{sec:checks}
+
+Two scripts, independent of the constructions in the proofs, check the statements on explicit integer realizations
+with exact rational arithmetic where it matters.
+
+The first takes random interior points (rational, with denominator $1000$), computes which simplices of $P$ contain each
+of them, and finds by integer programming a largest subset no simplex of which contains two points. That subset is then
+rechecked exactly: each point is strictly inside some simplex of $P$, on no simplex boundary, and no simplex contains two
+of the points; it is a pebble set. The script also checks exactly that the coning simplices from a vertex have total
+volume equal to the volume of $P$, which confirms the facet list it uses. On $19$ realizations (jittered free sums of
+types $(2,2,2)$, $(2,3)$, $(3,3)$, $(2,2,3)$, $(2,4)$, $(2,2,2,2)$, $(3,4)$, $(2,3,3)$, $(3,3,3)$, $(2,2,2,2,2)$, eight
+random $d$-polytopes with $d+2$ vertices for $d=3,4$, and a pyramid over a quadrilateral) the exact pebble set and the
+coning triangulation both have the size predicted by Theorems~\ref{thm:main} and~\ref{thm:dplus2}.
+
+The second solves the minimum-cover problem on $6000$ sample points (a cover of $P$ covers every sample, so the optimum
+is a lower bound for $c(P)$) and enumerates every sample cover of size $A/M$. On the geometric free sums of types
+$(2,3)$, $(3,3)$, $(2,2,2)$, $(2,2,3)$, $(3,3,3)$ it finds $1$, $2$, $9$, $1$ and $21$ such covers, each a partition of
+the facet grid into maximal lines, as Theorem~\ref{thm:freesum} predicts. On realizations of types $(2,2,2)$, $(3,3)$,
+$(2,2,3)$, $(2,2,2,2)$ with vertices moved by up to a third of the radius (the combinatorial type checked from the convex
+hull) the minimum is $A/M$ and every minimum sample cover is a partition into maximal lines; there are $6$, $2$, $1$ and
+$40$ of them. For the free joins pentagon$*$segment, square$*$square and triangle$*$hexagon the minimum is $3$, $4$ and
+$4$, as Proposition~\ref{prop:join} predicts.
+
+\section{Further questions}\label{sec:further}
+
+For polytopes of type $(m_1,\dots,m_r)$ both numbers are the number of facets divided by the largest number of facets a
+single simplex can hold, and a pebble set of that size sits next to the facets. For the $d$-cube with
+$d\ge4$, whose facets are not simplices, the covering number exceeds $n-d$~\cite{BS}, and we do not know whether $p$ and
+$c$ agree there. When the
+largest group size is repeated, the set of partitions into maximal lines that are covers depends on the realization
+(Remark~\ref{rem:nonunique}); it would be interesting to describe it in terms of the position of the vertices.
+
+\section*{Code and data availability}
+The scripts \texttt{indep\_pc.py}, \texttt{indep\_pc2.py} and \texttt{remark\_exact.py} and their outputs are in the
+repository
+\url{https://github.com/yspennstate/pebble-numbers-products-of-simplices}. They need Python~3 with NumPy and SciPy.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 24 November 2026 Codex agents
+(OpenAI, model gpt-6.2-astra), given the closing questions of~\cite{DLPS} in a written brief among other problems,
+proposed the value $A/M$ for duals of products of simplices, the description of minimum covers, the three-factor counts,
+the join inequalities and the case of $d+2$ vertices, with their own enumeration scripts. Their output was treated as a
+draft. In December 2026 Claude Opus~5.5 agents (Anthropic), working in Claude Code, wrote the proofs out, wrote the
+independent scripts of Section~\ref{sec:checks} (integer programming on floating-point sample incidences, with every
+pebble set and every volume rechecked in exact rational arithmetic), searched the works citing~\cite{DLPS} and read the
+cited statements of~\cite{DLPS,BS,FHM} in the original papers, and wrote the paper; one separate Claude agent then
+refereed it. Pebble sets, the covering number and the inequality $p(P)\le c(P)$ are due
+to De Loera, Peterson and Su~\cite{DLPS}, and the comparison of covers with triangulations to Bliss and Su~\cite{BS};
+the values of $p$ and $c$ and the description of minimum covers for the polytopes treated here are, as far as we know,
+new. The author chose the line of problems and directed the work, and is responsible
+for every mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{center}
+\begin{tabular}{p{0.2\linewidth}p{0.72\linewidth}}
+\toprule
+$P$, $V$, $n$, $d$ & the polytope, its vertex set, the number of vertices, the dimension\\
+$p(P)$, $c(P)$ & the pebble number and the covering number\\
+$(m_1,\dots,m_r)$ & the type: sizes of the vertex groups $V_1,\dots,V_r$\\
+$G$, $g$, $F_g$ & the facet grid $V_1\times\dots\times V_r$, a grid point, the facet omitting $g_1,\dots,g_r$\\
+$A$, $M$ & the number of facets $m_1\cdots m_r$, the largest group size\\
+$\ell$, $\sigma_\ell$ & a line of $G$, the simplex containing exactly the facets of $\ell$\\
+$x_F$, $x_g$ & an interior point near the facet $F$ (Lemma~\ref{lem:near}), $x_g=x_{F_g}$\\
+$T$ & the grid points used for the pebble set\\
+$L_i$, $\Delta_i$, $\varphi_g$ & summands and simplices of a free sum, the functional defining $F_g$\\
+$A*B$ & free join\\
+$\lambda$, $m_\pm$, $V_\pm$, $V_0$ & the affine dependence of $d+2$ points, its sign classes and their sizes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AJP} B.~Assarf, M.~Joswig and J.~Pfeifle, \emph{Webs of stars or how to triangulate free sums of point
+configurations}, \arxiv{1512.08411}.
+\bibitem{BS} A.~Bliss and F.~E.~Su, \emph{Lower bounds for simplicial covers and triangulations of cubes}, Discrete
+Comput. Geom. \textbf{33} (2005), 669--686, \arxiv{math/0310142}.
+\bibitem{DLPS} J.~A.~De Loera, E.~Peterson and F.~E.~Su, \emph{A polytopal generalization of Sperner's lemma}, J.
+Combin. Theory Ser. A \textbf{100} (2002), 1--26, \url{https://doi.org/10.1006/jcta.2002.3274}.
+\bibitem{FHM} F.~Frick, K.~Houston-Edwards and F.~Meunier, \emph{Fair division and generalizations of Sperner- and
+KKM-type results}, SIAM J. Discrete Math. (2018), \url{https://doi.org/10.1137/17M1116210}, \arxiv{1701.04955}.
+\bibitem{IM} K.~Iga and R.~B.~Maddox, \emph{Pebble sets in convex polygons}, Discrete Comput. Geom. \textbf{38} (2007),
+680--700, \url{https://doi.org/10.1007/s00454-007-9030-1}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

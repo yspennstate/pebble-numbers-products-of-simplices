@@ -1,0 +1,16 @@
+free sum 2x3: simplices 5 samples 6000 | min sample-cover 2 (expect 2) | sample-covers of size 2: 1, of which grid partitions 1
+free sum 3x3: simplices 6 samples 6000 | min sample-cover 3 (expect 3) | sample-covers of size 3: 2, of which grid partitions 2
+free sum 2x2x2: simplices 12 samples 6000 | min sample-cover 4 (expect 4) | sample-covers of size 4: 9, of which grid partitions 9
+free sum 2x2x3: simplices 16 samples 6000 | min sample-cover 4 (expect 4) | sample-covers of size 4: 1, of which grid partitions 1
+free sum 3x3x3: simplices 27 samples 6000 | min sample-cover 9 (expect 9) | sample-covers of size 9: 21, of which grid partitions 21
+far realization 2x2x2 #0: simplices 15 samples 6000 | min sample-cover 4 (expect 4) | sample-covers of size 4: 6, of which grid partitions 6
+far realization 2x2x2 #1: simplices 15 samples 6000 | min sample-cover 4 (expect 4) | sample-covers of size 4: 6, of which grid partitions 6
+far realization 3x3 #0: simplices 6 samples 6000 | min sample-cover 3 (expect 3) | sample-covers of size 3: 2, of which grid partitions 2
+far realization 3x3 #1: simplices 6 samples 6000 | min sample-cover 3 (expect 3) | sample-covers of size 3: 2, of which grid partitions 2
+far realization 2x2x3 #0: simplices 21 samples 6000 | min sample-cover 4 (expect 4) | sample-covers of size 4: 1, of which grid partitions 1
+far realization 2x2x3 #1: simplices 21 samples 6000 | min sample-cover 4 (expect 4) | sample-covers of size 4: 1, of which grid partitions 1
+far realization 2x2x2x2 #0: simplices 56 samples 6000 | min sample-cover 8 (expect 8) | sample-covers of size 8: 40, of which grid partitions 40
+far realization 2x2x2x2 #1: simplices 56 samples 6000 | min sample-cover 8 (expect 8) | sample-covers of size 8: 40, of which grid partitions 40
+join pentagon*segment: simplices 10 samples 6000 | min sample-cover 3 (expect 3)
+join square*square: simplices 16 samples 6000 | min sample-cover 4 (expect 4)
+join triangle*hexagon: simplices 20 samples 6000 | min sample-cover 4 (expect 4)
