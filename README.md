@@ -13,7 +13,7 @@ of its affine dependence. Both numbers are multiplicative under free joins when 
 
 ## Files
 
-- `main.tex`, `main.pdf`: the paper.
+- `main.tex`, [`main.pdf`](main.pdf): the paper.
 - `code/indep_pc.py`: on explicit integer realizations, finds a pebble set by integer programming over random interior
   points and rechecks it in exact rational arithmetic, and checks the coning triangulation by exact volumes.
   Output: `code/indep_pc_3000_2.out` (`python3 indep_pc.py 3000 2`).
